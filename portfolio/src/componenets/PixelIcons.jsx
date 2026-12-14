@@ -163,6 +163,30 @@ export const ICONS = {
     "kwwwwwwwwwwk",
     "kkkkkkkkkkkk",
   ],
+  pc: [
+    "kkkkkkkkkkkk",
+    "kggggggggggk",
+    "kgkkkkkkkkgk",
+    "kgkmkkkkkkgk",
+    "kgkkmkkkkkgk",
+    "kgkmkkmmkkgk",
+    "kgkkkkkkkkgk",
+    "kggggggpgggk",
+    "kkkkkkkkkkkk",
+    "....kkkk....",
+    "..kkggggkk..",
+  ],
+  laptop: [
+    "..kkkkkkkkkk..",
+    "..kgbbbbbbgk..",
+    "..kgbpbbbbgk..",
+    "..kgbbbbbbgk..",
+    "..kgbbbmmbgk..",
+    "..kggggggggk..",
+    "kkkkkkkkkkkkkk",
+    "kggggggggggggk",
+    "kkkkkkkkkkkkkk",
+  ],
   term: [
     "............",
     "kkkkkkkkkkkk",
@@ -198,11 +222,18 @@ function avatarRows() {
   return G.map((r) => r.join(""));
 }
 
-export default function PixelIcon({ name, rows, size = 32, className = "px" }) {
+export default function PixelIcon({
+  name,
+  rows,
+  size = 32,
+  className = "px",
+  fit = false,
+}) {
   const src = rows || ICONS[name];
   const W = src[0].length;
   const grid = [...src];
-  while (grid.length < W) grid.push(".".repeat(W));
+  if (!fit) while (grid.length < W) grid.push(".".repeat(W));
+  const H = grid.length;
   const rects = [];
   grid.forEach((row, y) => {
     let x = 0;
@@ -227,9 +258,9 @@ export default function PixelIcon({ name, rows, size = 32, className = "px" }) {
   return (
     <svg
       className={className}
-      viewBox={`0 0 ${W} ${W}`}
+      viewBox={`0 0 ${W} ${H}`}
       width={size}
-      height={size}
+      height={Math.round((size * H) / W)}
       shapeRendering="crispEdges"
       aria-hidden="true"
       focusable="false"

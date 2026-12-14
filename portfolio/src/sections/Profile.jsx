@@ -27,7 +27,7 @@ export default function Profile({ onOpen }) {
           <h2 className="name">Deepti Pal</h2>
           <p className="mute">Software engineer, moving into product</p>
           <p className="quote">
-            “I build it, then I ask if it was the right thing to build.”
+            “I love to understand how systems work and how we can make them better..”
           </p>
         </div>
       </div>

@@ -2,13 +2,15 @@ import { useEffect, useRef } from "react";
 import DesktopIcon from "./DesktopIcon";
 import Dock from "./Dock";
 import Window from "./Window";
+import TypingTitle from "./TypingTitle";
+import Scenery from "./Scenery";
 import useWindowManager from "../hooks/useWindowManager";
 import Profile from "../sections/Profile";
 import Works from "../sections/Works";
 import Solving from "../sections/Solving";
 import Resume from "../sections/Resume";
 import Contact from "../sections/Contact";
-import TypingTitle from "./TypingTitle";
+
 const WINDOWS = [
   { id: "profile", title: "C:\\DEEPTI\\profile", Component: Profile },
   { id: "works", title: "C:\\DEEPTI\\works", Component: Works },
@@ -57,6 +59,7 @@ export default function Desktop() {
   return (
     <div className="desk">
       <div className="top">
+        <Scenery />
         <div className="col">
           <DesktopIcon
             icon="profile"
