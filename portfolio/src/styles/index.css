@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Figtree:wght@400;500;600&display=swap');
+
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f3eefb; --grid: #e1d7f1; --ink: #3b3350; --mute: #675e80;
+  --win: #fffbf4; --edge: #3b3350; --bar: #a9e3cf; --dock: #c9bdf2;
+  --accent: #ff6f91; --strip: #ffd9b8;
+  --px: 'Pixelify Sans', 'Courier New', monospace;
+  --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #241e33; --grid: #322a47; --ink: #efe9ff; --mute: #b8aed4;
+    --win: #352d4a; --edge: #bfaef0; --accent: #ff9bb3;
+  }
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--sans);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
