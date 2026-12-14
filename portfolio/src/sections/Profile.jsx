@@ -38,7 +38,7 @@ export default function Profile({ onOpen }) {
       </p>
       <p className="mute">
         B.Tech CSE, Symbiosis Institute of Technology, Pune (2023 to 2027). CGPA
-        8.38. Software engineer intern at Cipla Palliative Center in 2025.
+        8.38. 
       </p>
       <h2>What I bring to a team</h2>
       <ul>
